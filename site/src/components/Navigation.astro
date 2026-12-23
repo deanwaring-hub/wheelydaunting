@@ -13,10 +13,7 @@ const links: NavigationLink[] = [
   {
     label: 'Adventures',
     href: '/adventures',
-    children: [
-      { label: 'All Adventures', href: '/adventures' },
-      ...adventures.map(({ name, slug }) => ({ label: name, href: `/adventures/${slug}` })),
-    ],
+    children: adventures.map(({ name, slug }) => ({ label: name, href: `/adventures/${slug}` })),
   },
   { label: 'Blog', href: '/journal' },
   { label: 'Sponsors & Partners', href: '/sponsors' },

@@ -10,11 +10,41 @@ const { showLabels = false } = Astro.props;
 
 <ul class:list={['social-links', { 'social-links--labelled': showLabels }]}>
   {socialLinks.map(({ name, icon, url }) => (
-    <li>
-      <a href={url} aria-label={`Wheely Daunting on ${name}`} title={name}>
+    <li data-social-tooltip={showLabels ? undefined : true}>
+      <a href={url} aria-label={`Wheely Daunting on ${name}`} aria-describedby={showLabels ? undefined : `social-tooltip-${icon}`}>
         <span class="social-icon" style={`--social-icon: url("/icons/${icon}.svg")`} aria-hidden="true"></span>
-        <span class:list={{ 'sr-only': !showLabels }}>{name}</span>
+        {showLabels ? (
+          <span>{name}</span>
+        ) : (
+          <span class="social-tooltip" role="tooltip" id={`social-tooltip-${icon}`}>{name}</span>
+        )}
       </a>
     </li>
   ))}
 </ul>
+
+<script>
+  const items = document.querySelectorAll<HTMLElement>('[data-social-tooltip]');
+  const resetDismissal = (item: HTMLElement, nextFocus: Node | null) => {
+    if (!item.matches(':hover') && !item.contains(nextFocus)) {
+      delete item.dataset.tooltipDismissed;
+    }
+  };
+
+  for (const item of items) {
+    item.addEventListener('pointerleave', () => resetDismissal(item, document.activeElement));
+    item.addEventListener('focusout', (event) => {
+      resetDismissal(item, event.relatedTarget instanceof Node ? event.relatedTarget : null);
+    });
+  }
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      for (const item of items) {
+        if (item.matches(':hover') || item.contains(document.activeElement)) {
+          item.dataset.tooltipDismissed = 'true';
+        }
+      }
+    }
+  });
+</script>

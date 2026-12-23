@@ -15,7 +15,7 @@
 
 @font-face {
   font-family: "Rubik Distressed";
-  src: url("/fonts/rubik-distressed.ttf") format("truetype");
+  src: url("/fonts/rubik-distressed.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -23,7 +23,7 @@
 
 @font-face {
   font-family: "Atkinson Hyperlegible";
-  src: url("/fonts/atkinson-regular.ttf") format("truetype");
+  src: url("/fonts/atkinson-regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -31,7 +31,7 @@
 
 @font-face {
   font-family: "Atkinson Hyperlegible";
-  src: url("/fonts/atkinson-bold.ttf") format("truetype");
+  src: url("/fonts/atkinson-bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -138,11 +138,43 @@ summary:focus-visible {
 
 .social-links a:hover { background: var(--color-deep-charcoal); }
 
+.social-links li { position: relative; }
+
+.social-tooltip {
+  position: absolute;
+  z-index: 25;
+  top: calc(100% + 0.75rem);
+  right: 0;
+  visibility: hidden;
+  padding: 0.375rem 0.625rem;
+  border: 1px solid var(--color-ivory);
+  border-radius: 0.25rem;
+  background: var(--color-deep-charcoal);
+  color: var(--color-ivory);
+  font-size: 1rem;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.social-tooltip::before {
+  content: "";
+  position: absolute;
+  top: -0.75rem;
+  right: 0;
+  left: 0;
+  height: 0.75rem;
+}
+
+.social-links li:hover .social-tooltip,
+.social-links li:focus-within .social-tooltip { visibility: visible; }
+
+.social-links li[data-tooltip-dismissed] .social-tooltip { visibility: hidden; }
+
 .social-icon {
   display: block;
   flex-shrink: 0;
-  width: 1.25rem;
-  height: 1.25rem;
+  width: 1.5rem;
+  height: 1.5rem;
   background: currentColor;
   -webkit-mask: var(--social-icon) center / contain no-repeat;
   mask: var(--social-icon) center / contain no-repeat;
