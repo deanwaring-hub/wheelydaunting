@@ -1,47 +1,48 @@
 # Wheely Daunting
 
-A framework-free static site. The `site` directory is the deployable site; the original supplied artwork remains in `starterFiles`.
+A minimal static Astro site: a logo-only header, blank main content area, and camouflage header/footer. Original supplied branding stays in `starterFiles`; only selected assets are published.
 
-## Preview
+## Develop
 
-Open `site/index.html` in a browser, or serve the `site` directory with a local static server. No build or dependencies are required.
-
-## Publish and deploy automatically
-
-Cloudflare Pages offers a free tier. See the [current limits](https://developers.cloudflare.com/pages/platform/limits/) for details. Cloudflare now recommends Workers Static Assets for new static sites, but Pages remains an option.
-
-The existing Git remote is `origin`, pointing to the GitHub repository. From this repository's directory, make the first commit and push the `main` branch:
+Use Node 22.24.0 or a compatible newer release.
 
 ```powershell
-git add README.md site starterFiles
-git commit -m "Initial site"
-git push -u origin main
+cd site
+npm ci
+npm run dev
 ```
 
-Git may ask you to authenticate with GitHub. Cloudflare needs at least one pushed branch before you can choose a production branch.
+`npm run check` checks Astro and TypeScript. `npm run build` checks and generates the static site in `site/dist`. `npm run preview` serves that build locally.
 
-Then connect the repository:
+## Cloudflare Pages
 
-1. In Cloudflare, go to **Workers & Pages**, create an application, choose the option to continue to **Pages**, and select **Import an existing Git repository**.
-2. Connect GitHub, authorize the Cloudflare Pages integration, and select the `wheelydaunting` repository. Limit repository access to this repository if offered.
-3. Select `main` as the production branch. Leave the root directory at the repository root, set the build command to `exit 0`, and set the build output directory to `site`.
-4. Save and deploy. Confirm that the deployment succeeds and open its `pages.dev` address.
-5. To use your domain, add it under the Pages project's **Custom domains** and follow Cloudflare's DNS instructions.
+Keep the existing `wheelydaunting` Pages project connected to the GitHub repository with:
 
-After setup, commit and push changes to `main` to deploy them automatically:
+- Production branch: `main`
+- Automatic deployments: enabled
+- Root directory: `site`
+- Build command: `npm run build`
+- Build output directory: `dist`
+- Node version: `22.24.0` (also specified in `site/.node-version`)
+
+No SSR adapter or Worker is required. Custom domains remain attached to this project: `wheelydaunting.org` and `www.wheelydaunting.org`. The `.com` redirect is configured separately in Cloudflare.
+
+From the repository root, stage only intended changes, commit, then push:
 
 ```powershell
-git add site
+git add site README.md .gitignore
 git commit -m "Update site"
 git push
 ```
 
-Add any other files you intentionally changed as needed. Pushes to other branches may create publicly accessible preview deployments; see [preview deployment access](https://developers.cloudflare.com/pages/configuration/preview-deployments/#customize-preview-deployments-access).
+Cloudflare builds each push to `main`. Check the project's deployment status and the public site before considering an update live. Other branches may produce public preview deployments.
 
-See Cloudflare's [static HTML deployment guide](https://developers.cloudflare.com/pages/framework-guides/deploy-anything/) and [custom domains guide](https://developers.cloudflare.com/pages/configuration/custom-domains/).
+## Structure and accessibility
 
-## Editing
+- `site/src/pages/index.astro`: intentionally blank page.
+- `site/src/components/Header.astro`: linked logo; no placeholder navigation.
+- `site/src/layouts/Layout.astro`: document metadata, skip link, main landmark and footer.
+- `site/src/styles/global.css`: khaki palette, focus styles and decorative camouflage.
+- `site/public`: selected branding, camouflage tile and self-hosted Atkinson Hyperlegible fonts with their Open Font License.
 
-Edit the HTML files in `site` to update the pages. The journal is currently an empty landing page, not a publishing system: future posts will need pages and links added manually, or a suitable static-site generator or CMS can be introduced later. Add channel links and contact details once available.
-
-Atkinson Hyperlegible is self-hosted in `site/assets`; its Open Font License is included alongside it. The site aims for WCAG AAA, but conformance requires a full audit, including manual assistive-technology testing and checking any future content. In particular, future videos will require appropriate captions and other accessible alternatives.
+The site targets WCAG AAA, not certified conformance. Text uses high-contrast solid surfaces rather than camouflage. Keep future content, navigation and focus indicators accessible, and audit with assistive technology. Future videos need appropriate accessible alternatives.
