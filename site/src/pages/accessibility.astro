@@ -1,0 +1,27 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+---
+
+<PageLayout title="Accessibility" description="Our accessibility aim, known limitations and how to report a barrier.">
+  <h2>Our aim</h2>
+  <p>Wheely Daunting aims to meet WCAG 2.2 Level AAA. The site is still being developed and has not completed a full accessibility audit. This is a draft statement, not a claim that every page meets that standard.</p>
+
+  <h2>Features in place</h2>
+  <ul>
+    <li>Atkinson Hyperlegible for navigation and ordinary text.</li>
+    <li>A skip link, page headings, landmarks and visible keyboard focus.</li>
+    <li>Keyboard-operated menus, with Escape to close open disclosures.</li>
+    <li>Responsive layouts designed to reflow at 320 CSS pixels and with enlarged text.</li>
+    <li>Reduced-motion support for the mobile menu animation.</li>
+    <li>Accessible names for social links and labels that do not rely on icons alone.</li>
+  </ul>
+
+  <h2>Known limitations and work remaining</h2>
+  <p>The brand title uses Rubik Distressed. Although ordinary text uses Atkinson Hyperlegible, some readers may find the decorative title harder to read. Its readability still needs user testing.</p>
+  <p>Keyboard, reflow and high-contrast checks have been carried out during development, but a full assistive-technology audit remains outstanding. Pages contain unfinished-content notices, the blog is not connected, and the contact form is not available yet. Future images, videos and forms will need their own accessibility checks and appropriate alternatives.</p>
+  <p>External social media services are not under our control and may have different accessibility limitations.</p>
+
+  <h2>Report a problem or request another format</h2>
+  <p>Email <a href="mailto:contact@wheelydaunting.org">contact@wheelydaunting.org</a> with the page address and a description of the barrier or format you need. If helpful, include your browser or assistive technology. You do not need to disclose a medical condition.</p>
+  <p>This statement will be reviewed as the site develops and after further testing.</p>
+</PageLayout>

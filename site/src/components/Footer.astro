@@ -1,0 +1,52 @@
+---
+import SocialLinks from './SocialLinks.astro';
+
+const links = [
+  { label: 'Contact Us', href: '/contact' },
+  { label: 'Privacy', href: '/privacy' },
+  { label: 'Cookies', href: '/cookies' },
+  { label: 'Accessibility', href: '/accessibility' },
+  { label: 'Website Terms', href: '/terms' },
+];
+const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
+const year = new Date().getUTCFullYear();
+---
+
+<footer class="site-footer camo" aria-label="Site footer">
+  <div class="footer-inner footer-groups">
+    <nav class="footer-socials" aria-labelledby="footer-follow-heading">
+      <h2 id="footer-follow-heading">Follow us</h2>
+      <SocialLinks showLabels />
+    </nav>
+    <nav class="footer-information" aria-labelledby="footer-links-heading">
+      <h2 id="footer-links-heading">Useful links</h2>
+      <ul class="footer-links">
+        {links.map(({ label, href }) => (
+          <li><a href={href} aria-current={pathname === href ? 'page' : undefined}>{label}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-inner footer-meta">
+      <p>Copyright &copy; <span data-copyright-year>{year}</span> Wheely Daunting.</p>
+      <p>Built by <a href="https://ableworks.digital">AbleWorks Digital</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const year = document.querySelector<HTMLElement>('[data-copyright-year]');
+  const updateYear = () => {
+    if (year) {
+      year.textContent = String(new Date().getUTCFullYear());
+    }
+  };
+
+  updateYear();
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+      updateYear();
+    }
+  });
+</script>
