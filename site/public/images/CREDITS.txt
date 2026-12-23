@@ -1,0 +1,44 @@
+Homepage photography
+
+All images are downloaded, resized and converted to WebP for this website.
+Display crops and dark overlays are applied in CSS. Stock photographs illustrate
+destinations and activities; they do not depict Wheely Daunting expeditions.
+Each adapted image retains the licence listed below, including CC BY-SA 4.0
+for the Ben Nevis and Iceland images. Photographer credit, source and licence
+links are also available in the homepage's Photography credits disclosure.
+
+knoydart-reflections
+Reflection off Loch an Dubh Lochain, Knoydart
+Photographer: Tjdenholm
+Source: https://commons.wikimedia.org/wiki/File:Reflection_off_Loch_an_Dubh_Lochain,_Knoydart.JPG
+Licence: CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+
+knoydart-loch-nevis
+Knoydart
+Photographer: paddy patterson
+Source: https://commons.wikimedia.org/wiki/File:Knoydart.jpg
+Licence: CC BY 2.0 https://creativecommons.org/licenses/by/2.0/
+
+peak-district
+Dry stone wall, Peak District
+Photographer: PookieFugglestein
+Source: https://commons.wikimedia.org/wiki/File:Dry_stone_wall,_Peak_District.JPG
+Licence: CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+
+skydive
+Skydiver landing parachute
+Photographer: SkydivePhoto
+Source: https://commons.wikimedia.org/wiki/File:Skydiver_landing_parachute.jpg
+Licence: CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+
+ben-nevis
+Landscape with Ben Nevis in Scotland
+Photographer: Radomir Salda (full credited name shown on the homepage)
+Source: https://commons.wikimedia.org/wiki/File:Landscape_with_Ben_Nevis_in_Scotland.jpg
+Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+
+iceland
+Landmannalaugar in June
+Photographer: Anjali Kiggal
+Source: https://commons.wikimedia.org/wiki/File:Landmannalaugar_in_June.jpg
+Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/

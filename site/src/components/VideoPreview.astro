@@ -1,0 +1,60 @@
+---
+import LandscapeImage from './LandscapeImage.astro';
+import { photos } from '../data/photos';
+import type { FeaturedVideo } from '../data/homepage';
+import { socialLinks } from '../data/socials';
+
+interface Props {
+  video: FeaturedVideo | null;
+}
+
+const { video } = Astro.props;
+const youtube = socialLinks.find(({ icon }) => icon === 'youtube');
+if (!youtube) {
+  throw new Error('The YouTube channel must be configured.');
+}
+if (video && (!/^[A-Za-z0-9_-]{11}$/.test(video.id) || !/^\/(?!\/)/.test(video.thumbnail) || !video.title.trim())) {
+  throw new Error('A featured video needs a title, valid YouTube ID and self-hosted thumbnail.');
+}
+---
+
+{video ? (
+  <div>
+    <div class="video-preview" data-video-preview data-video-id={video.id} data-video-title={video.title}>
+      <img src={video.thumbnail} alt="" width="1280" height="720" loading="lazy" />
+      <button class="home-button" type="button" data-load-video>Load YouTube video<span class="sr-only">: {video.title}</span></button>
+    </div>
+    <p class="home-note">Loading the video connects to YouTube. Read our <a href="/privacy">Privacy</a> and <a href="/cookies">Cookies</a> pages first.</p>
+    <p class="home-note"><a href={`https://www.youtube.com/watch?v=${video.id}`}>Watch this video directly on YouTube</a> if you prefer not to load the player here.</p>
+  </div>
+) : (
+  <div>
+    <a class="video-preview video-channel-link" href={youtube.url}>
+      <LandscapeImage photo={photos.knoydart} decorative />
+      <span class="home-button">Watch our journey on YouTube</span>
+    </a>
+    <p class="home-note">Our first featured film will appear here. For now, visit our YouTube channel. This landscape is Knoydart, not a video thumbnail.</p>
+  </div>
+)}
+
+<script>
+  for (const preview of document.querySelectorAll<HTMLElement>('[data-video-preview]')) {
+    const button = preview.querySelector<HTMLButtonElement>('[data-load-video]');
+    button?.addEventListener('click', () => {
+      const id = preview.dataset.videoId;
+      const title = preview.dataset.videoTitle;
+      if (!id || !/^[A-Za-z0-9_-]{11}$/.test(id) || !title) {
+        throw new Error('Invalid featured YouTube video ID or title.');
+      }
+      const player = document.createElement('iframe');
+      player.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1`;
+      player.title = title;
+      player.allow = 'autoplay; encrypted-media; picture-in-picture';
+      player.allowFullscreen = true;
+      player.referrerPolicy = 'strict-origin-when-cross-origin';
+      player.tabIndex = 0;
+      preview.replaceChildren(player);
+      player.focus();
+    });
+  }
+</script>

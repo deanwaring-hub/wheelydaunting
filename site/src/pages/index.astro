@@ -1,8 +1,228 @@
 ---
-import PageLayout from '../layouts/PageLayout.astro';
+import Layout from '../layouts/Layout.astro';
+import LandscapeImage from '../components/LandscapeImage.astro';
+import AdventureCountdown from '../components/AdventureCountdown.astro';
+import VideoPreview from '../components/VideoPreview.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import { adventures, featuredAdventure, nextAdventure } from '../data/adventures';
+import { featuredVideo, partners, team } from '../data/homepage';
+import { getPublishedJournal } from '../data/journal';
+import { photos } from '../data/photos';
+import '../styles/home.css';
+
+const latestPosts = (await getPublishedJournal()).slice(0, 3);
+const facts = featuredAdventure.facts ?? [
+  { label: 'Destination', value: featuredAdventure.location },
+  { label: 'Target', value: featuredAdventure.target },
+];
 ---
 
-<PageLayout title="Home" description="Wheelchair activities and adventures.">
-  <h2>The site is taking shape</h2>
-  <p>Explore the menu to see the pages being prepared for launch.</p>
-</PageLayout>
+<Layout
+  title="WheelyDaunting | Wheelchair Adventures Beyond the Beaten Path"
+  description="Follow a father and son taking on extraordinary wheelchair adventures, from remote Scottish mountains to the volcanic wilderness of Iceland. Adaptability over Accessibility."
+  fullWidth
+>
+  <section class="home-hero" aria-labelledby="hero-heading">
+    <LandscapeImage class="home-backdrop" photo={photos.knoydart} sizes="100vw" eager decorative />
+    <div class="home-container">
+      <div class="home-hero-copy">
+        <h1 id="hero-heading">Adventure Without Limits</h1>
+        <p class="home-lead">A father, a son, a wheelchair and a growing list of questionable decisions.</p>
+        <p>Exploring the extraordinary through adventure, engineering, determination and a healthy disregard for conventional routes.</p>
+        <div class="home-actions">
+          <a class="home-button" href="/adventures">Explore Our Adventures</a>
+          <a class="home-button home-button--outline" href="/our-story">Discover Our Story</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-section home-split" aria-labelledby="origin-heading">
+    <div>
+      <p class="home-eyebrow">How it all started</p>
+      <h2 id="origin-heading">It all started with a pint...</h2>
+      <p>Most people who fancy a pint head to their local pub.</p>
+      <p>Dan suggested a trip to the Old Forge, Britain's remotest mainland pub, nestled deep in the Scottish Highlands. No roads lead there, the terrain is unforgiving, and one of us uses a wheelchair.</p>
+      <p>Common sense would suggest taking the ferry. Naturally, we've decided to go over the mountains.</p>
+      <p>And that was the beginning of WheelyDaunting.</p>
+      <a class="home-button home-button--outline" href="/our-story">Read Our Story</a>
+    </div>
+    <figure class="home-landscape">
+      <LandscapeImage photo={photos.lochNevis} sizes="(min-width: 48rem) 45vw, 100vw" />
+      <figcaption>Knoydart. An extraordinary place to go for an ordinary pint.</figcaption>
+    </figure>
+  </section>
+
+  <div class="home-band">
+    <section class="home-section" aria-labelledby="featured-heading">
+      <div class="home-split">
+        <LandscapeImage class="home-feature-image" photo={featuredAdventure.photo} sizes="(min-width: 48rem) 45vw, 100vw" />
+        <div>
+          <p class="home-eyebrow">Featured expedition</p>
+          <h2 id="featured-heading">{featuredAdventure.name}</h2>
+          <span class="home-status">{featuredAdventure.status}</span>
+          <p>{featuredAdventure.description}</p>
+          {featuredAdventure.featureIntroduction && <p>{featuredAdventure.featureIntroduction}</p>}
+          <dl class="home-facts">
+            {facts.map(({ label, value }) => (
+              <div><dt>{label}</dt><dd>{value}</dd></div>
+            ))}
+          </dl>
+          {featuredAdventure.departureDate ? (
+            <AdventureCountdown departureDate={featuredAdventure.departureDate} />
+          ) : (
+            <p class="home-note">Target: {featuredAdventure.target}. The exact departure date is not confirmed.</p>
+          )}
+          {featuredAdventure.progressUpdate ? (
+            <div class="home-progress">
+              <h3>Latest progress update</h3>
+              <p>{featuredAdventure.progressUpdate.text}</p>
+              <time datetime={featuredAdventure.progressUpdate.date}>{new Date(featuredAdventure.progressUpdate.date).toLocaleDateString('en-GB', { timeZone: 'Europe/London' })}</time>
+            </div>
+          ) : (
+            <p class="home-note">Preparation updates will appear here as the plans develop.</p>
+          )}
+          <a class="home-button" href={`/adventures/${featuredAdventure.slug}`}>Explore {featuredAdventure.name}</a>
+        </div>
+      </div>
+      <p class="home-next">Up next: <a href={`/adventures/${nextAdventure.slug}`}>{nextAdventure.name}</a> &mdash; {nextAdventure.location}, targeting {nextAdventure.target}.</p>
+    </section>
+  </div>
+
+  <section class="home-section" aria-labelledby="roadmap-heading">
+    <p class="home-eyebrow">The adventure roadmap</p>
+    <h2 id="roadmap-heading">A growing list of questionable decisions</h2>
+    <p class="home-intro">Five challenges. Plenty of unknowns. One adventure at a time. These are planning targets, not confirmed departure dates.</p>
+    <div class="home-roadmap">
+      {adventures.map((adventure) => (
+        <article class:list={['home-card', { 'home-card--priority': adventure.featured || adventure.next }]}>
+          <LandscapeImage photo={adventure.photo} />
+          <div class="home-card-copy">
+            <span class="home-status">{adventure.status}</span>
+            <h3>{adventure.name}</h3>
+            <p>{adventure.description}</p>
+            <dl class="home-card-facts">
+              <div><dt>Location</dt><dd>{adventure.location}</dd></div>
+              <div><dt>Target</dt><dd>{adventure.target}</dd></div>
+            </dl>
+            <a class="home-text-link" href={`/adventures/${adventure.slug}`}>Explore adventure<span class="sr-only">: {adventure.name}</span></a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <div class="home-philosophy camo">
+    <section class="home-section home-centred" aria-labelledby="philosophy-heading">
+      <p class="home-eyebrow">Our philosophy</p>
+      <h2 id="philosophy-heading">Adaptability over Accessibility</h2>
+      <p>Accessibility matters. But the world doesn't always offer an accessible route, particularly when adventure takes us beyond the beaten track.</p>
+      <p>Through engineering, creativity, teamwork and determination, we want to discover what is possible.</p>
+      <p>Not every obstacle can be overcome. Not every attempt will succeed. But we're going to have a great time finding out.</p>
+      <p class="home-statement">The absence of an accessible route doesn't mean there isn't a way forward.</p>
+    </section>
+  </div>
+
+  <section class="home-section" aria-labelledby="journal-heading">
+    <p class="home-eyebrow">Behind the adventures</p>
+    <h2 id="journal-heading">The adventure starts long before the mountain</h2>
+    <p class="home-intro">Wheelchair engineering, training, equipment tests, route planning and the lessons learned when something goes spectacularly wrong.</p>
+    {latestPosts.length ? (
+      <div class="home-articles">
+        {latestPosts.map(({ id, data }) => (
+          <article class="home-card">
+            {data.image && <img src={data.image.src} alt={data.image.alt} loading="lazy" width="640" height="400" />}
+            <div class="home-card-copy">
+              <p class="home-eyebrow">{data.category}</p>
+              <h3>{data.title}</h3>
+              <time datetime={data.publishedDate.toISOString()}>{data.publishedDate.toLocaleDateString('en-GB', { timeZone: 'Europe/London' })}</time>
+              <p>{data.description}</p>
+              <a class="home-text-link" href={`/journal/${id}`}>Read article<span class="sr-only">: {data.title}</span></a>
+            </div>
+          </article>
+        ))}
+      </div>
+    ) : (
+      <div class="home-empty">
+        <h3>The first entries are still in the making</h3>
+        <p>No articles have been published yet. Our preparation stories will appear here as the journal gets underway.</p>
+      </div>
+    )}
+    <a class="home-button home-button--outline" href="/journal">Visit the Expedition Journal</a>
+  </section>
+
+  <div class="home-band">
+    <section class="home-section" aria-labelledby="team-heading">
+      <p class="home-eyebrow">Meet the team</p>
+      <h2 id="team-heading">Father. Son. Questionable ideas.</h2>
+      <div class="home-team">
+        {team.map((member) => (
+          <article class="home-team-member">
+            {member.portrait ? (
+              <img src={member.portrait.src} alt={member.portrait.alt} width="640" height="640" loading="lazy" />
+            ) : (
+              <div class="home-portrait-placeholder"><span>{member.name}</span><p>Photograph coming soon</p></div>
+            )}
+            <div>
+              <h3>{member.name} &mdash; {member.role}</h3>
+              <p>{member.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+      <a class="home-button home-button--outline" href="/our-story">Meet the Team</a>
+    </section>
+  </div>
+
+  <section id="follow-the-journey" class="home-section home-split" aria-labelledby="watch-heading">
+    <VideoPreview video={featuredVideo} />
+    <div>
+      <p class="home-eyebrow">Watch the adventure</p>
+      <h2 id="watch-heading">The successes. The failures. The bits we probably should have edited out.</h2>
+      <p>Follow our adventures from the first equipment tests to the final destination. We're documenting the whole journey, not just the highlights.</p>
+      <nav class="home-socials" aria-label="Follow our journey">
+        <SocialLinks showLabels />
+      </nav>
+    </div>
+  </section>
+
+  <div class="home-band">
+    <section class="home-section home-centred" aria-labelledby="partner-heading">
+      <p class="home-eyebrow">Sponsorship and partnerships</p>
+      <h2 id="partner-heading">Help us go further</h2>
+      <p>We're looking to work with brands and organisations that share our passion for adventure, innovation and challenging expectations.</p>
+      <p>From outdoor equipment and wheelchair engineering to technology and expedition support, become part of a growing adventure brand and its story.</p>
+      {partners.length > 0 && (
+        <ul class="home-partners">
+          {partners.map(({ name, href, logo }) => (
+            <li><a href={href}><img src={logo} alt={name} width="240" height="120" loading="lazy" /></a></li>
+          ))}
+        </ul>
+      )}
+      <a class="home-button" href="/sponsors">Become a Partner</a>
+    </section>
+  </div>
+
+  <section class="home-closing" aria-labelledby="closing-heading">
+    <LandscapeImage class="home-backdrop" photo={photos.knoydart} sizes="100vw" decorative />
+    <div class="home-section home-centred">
+      <div class="home-closing-copy">
+        <h2 id="closing-heading">The world is bigger than the beaten path.</h2>
+        <p>Follow WheelyDaunting and see where our next questionable decision takes us.</p>
+        <a class="home-button" href="#follow-the-journey">Follow the Adventure</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="home-photo-credits home-container">
+    <details>
+      <summary>Photography credits</summary>
+      <p>Licensed stock photography illustrates destinations and activities, not our own expeditions. Images have been resized and converted to WebP; display crops and overlays are applied. Each image retains its original licence, including CC BY-SA 4.0 where stated.</p>
+      <ul>
+        {Object.values(photos).map(({ id, author, source, licence, licenceUrl }) => (
+          <li><a href={source}>{id.replaceAll('-', ' ')}</a> by {author} &mdash; <a href={licenceUrl}>{licence}</a>.</li>
+        ))}
+      </ul>
+    </details>
+  </div>
+</Layout>

@@ -448,6 +448,12 @@ main:focus-visible {
   text-underline-offset: 0.25em;
 }
 
+.journal-list { padding-left: 1.5rem; }
+.journal-list li + li { margin-top: 2rem; }
+.journal-list a { display: inline-block; min-height: 44px; color: var(--color-ivory); }
+.journal-article img { max-width: 100%; height: auto; }
+.journal-article a { color: var(--color-ivory); }
+
 .site-footer {
   min-height: 5rem;
   border-top: 0.375rem solid var(--color-antique-brass);

@@ -6,11 +6,13 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  fullWidth?: boolean;
 }
 
 const {
   title = 'Wheely Daunting',
   description = 'Wheely Daunting — wheelchair activities and adventures.',
+  fullWidth = false,
 } = Astro.props;
 ---
 
@@ -28,7 +30,7 @@ const {
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>
     <Header />
-    <main id="main" tabindex="-1" aria-label="Main content">
+    <main id="main" class:list={{ 'full-width-main': fullWidth }} tabindex="-1" aria-label="Main content">
       <slot />
     </main>
     <Footer />

@@ -1,6 +1,6 @@
 # Wheely Daunting
 
-A static Astro site with Tailwind CSS: branded camouflage header/footer, responsive navigation and eight page layouts. Original supplied branding stays in `starterFiles`; only selected assets are published.
+A static Astro site with Tailwind CSS: an adventure-led homepage, branded camouflage header/footer, responsive navigation and supporting page layouts. Original supplied branding stays in `starterFiles`; only selected assets are published.
 
 ## Develop
 
@@ -46,6 +46,12 @@ Cloudflare builds each push to `main`. Check the project's deployment status and
 - `site/src/data/socials.ts`: supplied Facebook, Instagram, YouTube and TikTok channel URLs.
 - `site/src/components/SocialLinks.astro`: shared accessible social links, with visible platform names in the mobile menu.
 - `site/src/components/Footer.astro`: shared footer with labelled social links, contact/policy links, copyright year and AbleWorks Digital credit.
+- `site/src/components/LandscapeImage.astro`: responsive self-hosted photography.
+- `site/src/components/AdventureCountdown.astro`: countdown shown only when an exact departure timestamp is supplied.
+- `site/src/components/VideoPreview.astro`: channel preview now; click-to-load YouTube player when a video and local thumbnail are supplied.
+- `site/src/data/homepage.ts`: team profiles, optional portraits/video and partner logos.
+- `site/src/data/photos.ts`: photography descriptions, credits and licences.
+- `site/src/content.config.ts`: validated journal content collection.
 - `site/src/layouts/Layout.astro`: document metadata, skip link, main landmark and footer.
 - `site/src/layouts/PageLayout.astro`: shared page heading and content panel.
 - `site/src/styles/global.css`: Tailwind import, shared colour/font tokens, focus styles and decorative camouflage.
@@ -69,7 +75,38 @@ Cloudflare builds each push to `main`. Check the project's deployment status and
 | Accessibility | `/accessibility` |
 | Website Terms | `/terms` |
 
-The page structure is ready for content, not a completed launch. No story, adventures, posts, equipment recommendations or sponsors have been invented. Pages CMS and the functioning contact form are separate upcoming work; the contact page does not collect or submit information yet.
+The homepage uses the supplied father-and-son story, team introductions and adventure targets. Supporting pages still need their own finished content; no published articles, expedition results, equipment recommendations or sponsors have been invented. Pages CMS and the functioning contact form are separate upcoming work; the contact page does not collect or submit information yet.
+
+## Homepage content
+
+The full-width homepage replaces the Home placeholder with a cinematic Knoydart hero, origin story, featured expedition, five-card roadmap, philosophy, latest journal entries, team, video/channel preview, sponsorship invitation and final follow link. It uses the supplied adventure-first voice and SEO title/description; the single H1 is Adventure Without Limits. Header/footer markup and styling are unchanged by the homepage layout.
+
+`site/src/data/adventures.ts` supplies descriptions, locations, tentative targets, status badges and images. Keep exactly one `featured: true` and one `next: true`; changing those flags updates the homepage without changing its template. The Impossible Pint is currently featured and The First Ascent is next; their roadmap cards have stronger brass borders. The existing names/routes remain: Leap of Madness and Summit Stupid have not been renamed to the tentative alternatives. All five statuses are Planned; targets are not confirmed departure dates.
+
+Optional `departureDate` must be a valid ISO timestamp including a time zone; only then is a countdown shown. Add `progressUpdate` with `text` and an ISO `date` when there is a real update. Confirmed distances, elevation or duration can replace the featured expedition's current `facts`. Do not infer expedition progress from a countdown.
+
+Team portraits are explicitly missing, rather than substituted with stock people. Set each team member's `portrait` in `site/src/data/homepage.ts` when genuine photographs are available. `featuredVideo` is currently null: the video area links to the real YouTube channel and identifies the landscape as stock, not a video thumbnail. To feature a film, provide its 11-character YouTube ID, title and self-hosted thumbnail; no iframe or YouTube thumbnail request is made before the visitor chooses to load a configured video. Review privacy/cookie policies before enabling it. Add genuine partner names, links and logos to `partners`; an empty list does not display invented sponsors.
+
+Photography is served as responsive WebP files from `site/public/images`, with the hero loaded eagerly and lower images lazily. The Knoydart, Peak District, Ben Nevis, Iceland and parachuting images are licensed stock, not photographs of our expeditions. Photographer/source/licence links and modification notices appear in the homepage Photography credits disclosure and `site/public/images/CREDITS.txt`. Ben Nevis and Iceland adaptations retain CC BY-SA 4.0. The hero and closing text sit on 94%-opaque charcoal panels for dependable contrast; photography has no embedded lettering. Atkinson remains the font for homepage headings and text.
+
+## Expedition Journal
+
+Add Markdown posts under `site/src/content/journal`. A draft of the supplied pint origin story is included with `draft: true`; it is not published or shown in the homepage's latest articles. Frontmatter requires `title`, `description`, `publishedDate` and `category` (Engineering, Training, Equipment, Planning or Lessons learned). Optional `image` requires a self-hosted `src` and meaningful `alt`.
+
+`getPublishedJournal()` excludes drafts and future dates, sorts newest first and supplies the homepage's latest three entries, the `/journal` listing and generated `/journal/<id>` pages. Future-dated publication needs a new build; there is no scheduling service. Once reviewed, set a post's `draft` to false and push to publish through the existing GitHub/Cloudflare build. Browser-based Pages CMS configuration is still upcoming.
+
+```yaml
+title: "Your article title"
+description: "A short summary."
+publishedDate: 2026-12-23
+category: Planning
+draft: true
+image:
+  src: /images/your-own-photo.webp
+  alt: "Describe what the photograph shows."
+```
+
+## Policy and footer notes
 
 The four UK-focused policy pages are review drafts, using the supplied public contact address. Before launch, confirm the operator's legal identity, email processing, retention, international transfers and actual Cloudflare security cookies, and review the policies against the final services. The accessibility statement describes an AAA aim, not certified conformance. There is no cookie banner because the current site code does not use optional cookies, browser storage, trackers or embeds; review consent requirements before adding any.
 

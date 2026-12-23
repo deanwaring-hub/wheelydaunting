@@ -1,0 +1,36 @@
+---
+interface Props {
+  departureDate: string;
+}
+
+const { departureDate } = Astro.props;
+const departure = new Date(departureDate);
+if (!/^\d{4}-\d{2}-\d{2}T.*(?:Z|[+-]\d{2}:\d{2})$/.test(departureDate) || !Number.isFinite(departure.getTime())) {
+  throw new Error('Adventure departureDate must be a valid ISO timestamp with a time zone.');
+}
+const label = departure.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' });
+---
+
+<p>Departure: <time datetime={departureDate}>{label}</time>. <span data-departure-countdown={departureDate}></span></p>
+
+<script>
+  for (const countdown of document.querySelectorAll<HTMLElement>('[data-departure-countdown]')) {
+    const timestamp = countdown.dataset.departureCountdown;
+    if (!timestamp) {
+      throw new Error('Adventure countdown timestamp is missing.');
+    }
+    const departure = Date.parse(timestamp);
+    if (!Number.isFinite(departure)) {
+      throw new Error('Invalid adventure countdown timestamp.');
+    }
+    const update = () => {
+      const remaining = departure - Date.now();
+      const days = Math.ceil(remaining / 86_400_000);
+      countdown.textContent = remaining > 0
+        ? `${days} ${days === 1 ? 'day' : 'days'} to go.`
+        : 'The departure date has arrived.';
+    };
+    update();
+    window.setInterval(update, 60_000);
+  }
+</script>
