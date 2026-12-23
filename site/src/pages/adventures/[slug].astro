@@ -1,0 +1,23 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { adventures } from '../../data/adventures';
+
+export function getStaticPaths() {
+  return adventures.map(({ name, slug }) => ({
+    params: { slug },
+    props: { name },
+  }));
+}
+
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+---
+
+<PageLayout title={name} description={`Adventure details for ${name}.`}>
+  <h2>Adventure details</h2>
+  <p>Details for this adventure are being prepared and will be added before launch.</p>
+  <a class="back-link" href="/adventures">Back to all adventures</a>
+</PageLayout>

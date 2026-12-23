@@ -1,0 +1,20 @@
+---
+import { socialLinks } from '../data/socials';
+
+interface Props {
+  showLabels?: boolean;
+}
+
+const { showLabels = false } = Astro.props;
+---
+
+<ul class:list={['social-links', { 'social-links--labelled': showLabels }]}>
+  {socialLinks.map(({ name, icon, url }) => (
+    <li>
+      <a href={url} aria-label={`Wheely Daunting on ${name}`} title={name}>
+        <span class="social-icon" style={`--social-icon: url("/icons/${icon}.svg")`} aria-hidden="true"></span>
+        <span class:list={{ 'sr-only': !showLabels }}>{name}</span>
+      </a>
+    </li>
+  ))}
+</ul>

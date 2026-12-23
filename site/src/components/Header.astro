@@ -1,7 +1,27 @@
+---
+import Navigation from './Navigation.astro';
+import SocialLinks from './SocialLinks.astro';
+
+const tagline = 'Adaptability over Accessibility';
+---
+
 <header class="site-header camo">
   <div class="header-inner">
-    <a class="brand" href="/" aria-label="Wheely Daunting home">
-      <img src="/logo.svg" alt="Wheely Daunting" width="1080" height="1080" />
-    </a>
+    <div class="header-top">
+      <a class="brand group inline-flex max-w-full flex-wrap items-center gap-4 rounded-sm text-ivory" href="/">
+        <img class="w-16 shrink-0" src="/logo.svg" alt="" width="1080" height="1080" />
+        <span class="brand-copy min-w-0 max-w-full">
+          <span class="block font-display text-4xl leading-tight group-hover:text-light-brass sm:text-5xl lg:text-6xl"><span class="title-word">Wheely</span>{' '}<span class="title-word">Daunting</span></span>
+          <span class="mt-1 block font-sans text-base leading-relaxed text-ivory lg:hidden">{tagline}</span>
+        </span>
+      </a>
+      <nav class="header-socials" aria-label="Social media">
+        <SocialLinks />
+      </nav>
+    </div>
+    <div class="header-subrow">
+      <p class="brand-tagline hidden font-sans text-base leading-relaxed text-ivory lg:block">{tagline}</p>
+      <Navigation />
+    </div>
   </div>
 </header>

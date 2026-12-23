@@ -1,0 +1,14 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { adventures } from '../data/adventures';
+---
+
+<PageLayout title="Adventures" description="A home for upcoming challenges and completed expeditions.">
+  <h2>Our adventures</h2>
+  <p>Explore each adventure below. Details will be added before launch.</p>
+  <ul class="adventure-index">
+    {adventures.map(({ name, slug }) => (
+      <li><a href={`/adventures/${slug}`}>{name}</a></li>
+    ))}
+  </ul>
+</PageLayout>

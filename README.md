@@ -1,6 +1,6 @@
 # Wheely Daunting
 
-A minimal static Astro site: a logo-only header, blank main content area, and camouflage header/footer. Original supplied branding stays in `starterFiles`; only selected assets are published.
+A static Astro site with Tailwind CSS: branded camouflage header/footer, responsive navigation and eight page layouts. Original supplied branding stays in `starterFiles`; only selected assets are published.
 
 ## Develop
 
@@ -39,10 +39,60 @@ Cloudflare builds each push to `main`. Check the project's deployment status and
 
 ## Structure and accessibility
 
-- `site/src/pages/index.astro`: intentionally blank page.
-- `site/src/components/Header.astro`: linked logo; no placeholder navigation.
+- `site/src/pages`: eight main page layouts and five adventure detail pages with explicit unfinished-content notices.
+- `site/src/components/Header.astro`: smaller linked logo, larger rugged title and "Adaptability over Accessibility" tagline.
+- `site/src/components/Navigation.astro`: shared links, current-page indication and progressively enhanced mobile disclosure.
+- `site/src/data/adventures.ts`: adventure names and slugs shared by the dropdown, overview and generated detail pages.
+- `site/src/data/socials.ts`: supplied Facebook, Instagram, YouTube and TikTok channel URLs.
+- `site/src/components/SocialLinks.astro`: shared accessible social links, with visible platform names in the mobile menu.
 - `site/src/layouts/Layout.astro`: document metadata, skip link, main landmark and footer.
-- `site/src/styles/global.css`: khaki palette, focus styles and decorative camouflage.
-- `site/public`: selected branding, camouflage tile and self-hosted Atkinson Hyperlegible fonts with their Open Font License.
+- `site/src/layouts/PageLayout.astro`: shared page heading and content panel.
+- `site/src/styles/global.css`: Tailwind import, shared colour/font tokens, focus styles and decorative camouflage.
+- `site/astro.config.mjs`: Tailwind's Vite plugin.
+- `site/public`: selected branding, camouflage tile and self-hosted fonts with their Open Font Licenses.
 
-The site targets WCAG AAA, not certified conformance. Text uses high-contrast solid surfaces rather than camouflage. Keep future content, navigation and focus indicators accessible, and audit with assistive technology. Future videos need appropriate accessible alternatives.
+## Pages and launch work
+
+| Page | URL |
+| --- | --- |
+| Home | `/` |
+| About Us | `/our-story` |
+| Adventures | `/adventures` |
+| Blog | `/journal` |
+| Equipment | `/equipment` |
+| Media | `/media` |
+| Sponsors & Partners | `/sponsors` |
+| Contact Us | `/contact` |
+
+The page structure is ready for content, not a completed launch. No story, adventures, posts, equipment recommendations or sponsors have been invented. Pages CMS and the functioning contact form are separate upcoming work; the contact page does not collect or submit information yet.
+
+The logo/title links to Home, so there is no duplicate Home menu link. Equipment and Media remain available as pages but are not in the header menu. Adventures is a native disclosure containing All Adventures, The First Ascent, The Impossible Pint, Leap of Madness, Summit Stupid, and Fire and Ice. Individual pages use `/adventures/<slug>`.
+
+Navigation is right-aligned alongside the tagline below the title, directly on the header's camouflage. A 25% black overlay darkens the shared header/footer camo; ivory text has approximately 9.6:1 contrast against its brightest patch. It wraps below the tagline when space is limited. Navigation and mobile social links have no underlines, including on hover; current pages use a dot and background highlight, with focus outlines retained. The adventure dropdown has a solid dark background for readability. It opens with click, Enter or Space, not hover alone; Escape closes it and returns focus to its summary, and clicking outside closes it.
+
+Plan for a minimum width of 320 CSS pixels, the WCAG reflow benchmark (equivalent to a 1280px viewport at 400% zoom). On mobile, the logo is 56px and the branding gap is 12px; below 640px, the title is 32px. At 480px and below, the logo is 48px, the gap 8px and the title 28px, with Wheely and Daunting on separate lines beside the logo. The tagline stays left-aligned with the title. Enlarged text can reflow further without being clipped. Only one responsive tagline is displayed and exposed to assistive technology at a time.
+
+The top-right hamburger button animates into an X and reports its expanded state with Open menu/Close menu accessible labels. Reduced-motion preferences disable the animation. The right-aligned menu overlays the page without changing layout, and scrolls independently when needed. Escape closes the adventure dropdown first, then the mobile menu; clicking or focusing outside closes the mobile menu. It is a non-modal disclosure, not a focus-trapping dialog.
+
+Facebook, Instagram, YouTube and TikTok links appear as high-contrast icons at the desktop header's top-right, and with platform names under Follow Wheely Daunting in the mobile menu. Only one set is visible at each breakpoint. Links open in the same tab and have accessible names and at least 44px targets. Icons are self-hosted Simple Icons SVGs with their CC0 license in `site/public/icons/LICENSE.txt`; no social embeds or tracking scripts are loaded. The footer has no social links.
+
+Without JavaScript, main links remain visible and the native adventure disclosure still works. Between 1024px and 1280px, tighter horizontal menu gaps and padding keep the normal-size menu on one row at 1054px, including with a vertical scrollbar; text stays 18px and targets remain at least 44px tall. Desktop links can still wrap with enlarged text, and resizing resets disclosures.
+
+## Theme
+
+Tailwind's `@theme` defines the palette as CSS variables and utilities (for example, `var(--color-ivory)`, `text-ivory`, `bg-dark-slate` and `font-sans`). Atkinson Hyperlegible remains the default font for the tagline and all other text. Only the brand title uses `font-display`: self-hosted Rubik Distressed. Its separate license is in `site/public/fonts/rubik-distressed-OFL.txt`. The distressed lettering needs manual readability evaluation; colour contrast alone does not establish accessibility.
+
+| Token | Hex | Intended usage |
+| --- | --- | --- |
+| `antique-brass` | `#C5A46D` | Brand accents and buttons |
+| `ivory` | `#F1EDE2` | Headings and primary text |
+| `deep-charcoal` | `#151C24` | Main background |
+| `dark-slate` | `#202A35` | Cards and secondary backgrounds |
+| `steel-grey` | `#35434F` | Decorative borders and dividers |
+| `muted-silver` | `#B8C2CC` | Secondary text |
+| `light-brass` | `#DEC392` | Hover states |
+| `white` | `#FFFFFF` | High-contrast text and focus outlines |
+
+The site targets WCAG AAA, not certified conformance. Ivory on charcoal is 14.67:1; secondary silver on slate is 8.05:1. The header title and tagline have approximately 9.6:1 contrast against the brightest darkened camouflage. Only the large title changes colour on hover, retaining approximately 6.6:1 (above AAA's 4.5:1 requirement for large text); the smaller tagline stays ivory. Do not use the hover colour for normal-sized text on camouflage. Brass on slate is only 6.17:1; use charcoal text on brass buttons instead. Steel grey is not sufficient for essential control boundaries on charcoal.
+
+Keep future content, navigation and focus indicators accessible, and audit with assistive technology. Future videos need appropriate accessible alternatives.

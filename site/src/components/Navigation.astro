@@ -1,0 +1,136 @@
+---
+import { adventures } from '../data/adventures';
+import SocialLinks from './SocialLinks.astro';
+
+interface NavigationLink {
+  label: string;
+  href: string;
+  children?: { label: string; href: string }[];
+}
+
+const links: NavigationLink[] = [
+  { label: 'About Us', href: '/our-story' },
+  {
+    label: 'Adventures',
+    href: '/adventures',
+    children: [
+      { label: 'All Adventures', href: '/adventures' },
+      ...adventures.map(({ name, slug }) => ({ label: name, href: `/adventures/${slug}` })),
+    ],
+  },
+  { label: 'Blog', href: '/journal' },
+  { label: 'Sponsors & Partners', href: '/sponsors' },
+  { label: 'Contact Us', href: '/contact' },
+];
+const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+
+<div class="navigation-row">
+  <div class="navigation-inner">
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-navigation" data-menu-toggle hidden>
+      <span class="menu-icon" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+    </button>
+    <nav id="primary-navigation" aria-label="Main navigation" data-site-navigation>
+      <ul class="navigation-links">
+        {links.map(({ label, href, children }) => (
+          <li>
+            {children ? (
+              <details class:list={['adventure-dropdown', { 'is-current': pathname === href || pathname.startsWith(`${href}/`) }]} data-adventure-dropdown>
+                <summary>{label}</summary>
+                <ul class="adventure-links">
+                  {children.map((child) => (
+                    <li>
+                      <a href={child.href} aria-current={pathname === child.href ? 'page' : undefined}>{child.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ) : (
+              <a href={href} aria-current={pathname === href ? 'page' : undefined}>{label}</a>
+            )}
+          </li>
+        ))}
+      </ul>
+      <section class="mobile-socials" aria-labelledby="follow-heading">
+        <h2 id="follow-heading">Follow Wheely Daunting</h2>
+        <SocialLinks showLabels />
+      </section>
+    </nav>
+  </div>
+</div>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const navigation = document.querySelector<HTMLElement>('[data-site-navigation]');
+
+  if (button && navigation) {
+    const desktop = window.matchMedia('(min-width: 64rem)');
+    const dropdown = navigation.querySelector<HTMLDetailsElement>('[data-adventure-dropdown]');
+    const summary = dropdown?.querySelector('summary');
+    const closeDropdown = () => {
+      if (dropdown?.open) {
+        dropdown.open = false;
+        if (dropdown.contains(document.activeElement)) {
+          summary?.focus();
+        }
+      }
+    };
+    const setOpen = (open: boolean) => {
+      button.setAttribute('aria-expanded', String(open));
+      button.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      navigation.dataset.open = String(open);
+      if (!open) {
+        closeDropdown();
+      }
+    };
+
+    setOpen(false);
+    navigation.dataset.enhanced = 'true';
+    button.hidden = false;
+
+    button.addEventListener('click', () => {
+      setOpen(button.getAttribute('aria-expanded') !== 'true');
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && dropdown?.open) {
+        event.preventDefault();
+        closeDropdown();
+        summary?.focus();
+        return;
+      }
+      if (event.key === 'Escape' && !desktop.matches && button.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        button.focus();
+      }
+    });
+
+    document.addEventListener('click', (event) => {
+      if (event.target instanceof Node) {
+        if (!dropdown?.contains(event.target)) {
+          closeDropdown();
+        }
+        if (!desktop.matches && !button.contains(event.target) && !navigation.contains(event.target)) {
+          setOpen(false);
+        }
+      }
+    });
+
+    document.addEventListener('focusin', (event) => {
+      if (event.target instanceof Node && !desktop.matches && !button.contains(event.target) && !navigation.contains(event.target)) {
+        setOpen(false);
+      }
+    });
+
+    desktop.addEventListener('change', () => {
+      if (!desktop.matches && navigation.contains(document.activeElement)) {
+        button.focus();
+      }
+      setOpen(false);
+    });
+  }
+</script>

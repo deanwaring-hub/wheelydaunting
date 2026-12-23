@@ -1,6 +1,16 @@
 ---
 import Header from '../components/Header.astro';
 import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Wheely Daunting',
+  description = 'Wheely Daunting — wheelchair activities and adventures.',
+} = Astro.props;
 ---
 
 <!doctype html>
@@ -8,11 +18,11 @@ import '../styles/global.css';
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Wheely Daunting — wheelchair activities and adventures." />
-    <meta name="theme-color" content="#252e20" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#151c24" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <title>Wheely Daunting</title>
+    <title>{title}</title>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>
